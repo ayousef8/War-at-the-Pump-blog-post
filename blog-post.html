@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en-US">
+	<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<meta charset="utf-8" />
+		<title>
+		</title>
+		<style>
+			body { font-family:Arial; font-size:12pt; color:#1a1a1a }
+			h1, h2, h3, h4, h5, h6, p { margin:0pt }
+			li, table { margin-top:0pt; margin-bottom:0pt }
+			h1 { page-break-inside:auto; page-break-after:auto; font-family:Arial; font-size:16pt; font-weight:normal; color:#2e74b5 }
+			h2 { page-break-inside:auto; page-break-after:auto; font-family:Arial; font-size:13pt; font-weight:normal; color:#2e74b5 }
+			h3 { page-break-inside:auto; page-break-after:auto; font-family:Arial; font-size:12pt; font-weight:normal; color:#1f4d78 }
+			h4 { page-break-inside:auto; page-break-after:auto; font-family:Arial; font-size:12pt; font-weight:normal; font-style:italic; color:#2e74b5 }
+			h5 { page-break-inside:auto; page-break-after:auto; font-family:Arial; font-size:12pt; font-weight:normal; color:#2e74b5 }
+			h6 { page-break-inside:auto; page-break-after:auto; font-family:Arial; font-size:12pt; font-weight:normal; color:#1f4d78 }
+			.EndnoteText { margin-bottom:0pt; line-height:normal; font-size:10pt; color:#1a1a1a }
+			.FootnoteText { margin-bottom:0pt; line-height:normal; font-size:10pt; color:#1a1a1a }
+			.ListParagraph { font-size:12pt; color:#1a1a1a }
+			.Strong { font-size:12pt; font-weight:bold; color:#1a1a1a }
+			.Title { font-size:28pt; color:#1a1a1a }
+			span.EndnoteReference { vertical-align:super }
+			span.EndnoteTextChar { font-size:10pt }
+			span.FootnoteReference { vertical-align:super }
+			span.FootnoteTextChar { font-size:10pt }
+			span.Hyperlink { text-decoration:underline; color:#0563c1 }
+@media (max-width: 900px) { 
+img { 
+   max-width: 100%;
+   height: auto;
+}
+
+.table-container {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+td, th {
+    padding: 8px;
+    text-align: left;
+    border: 1px solid #ddd;
+}
+}	
+
+
+		</style>
+	</head>
+	<body>
+			<p style="margin-bottom:10pt; font-size:26pt">
+				<strong><span style="font-family:Georgia; ">War at the Pump: What the Data Says About Gas Prices and the Iran Conflict</span></strong>
+			</p>
+			<p style="margin-bottom:20pt; font-size:11pt">
+				<em><span style="color:#555555">Anan Yousef</span></em><em><span style="color:#555555">&#xa0; </span></em><em><span style="color:#555555">|</span></em><em><span style="color:#555555">&#xa0; </span></em><em><span style="color:#555555">DATA 251, Prof. Pemberton</span></em><em><span style="color:#555555">&#xa0; </span></em><em><span style="color:#555555">|</span></em><em><span style="color:#555555">&#xa0; </span></em><em><span style="color:#555555">Spring 2026</span></em>
+			</p>
+			<p style="margin-top:24pt; margin-bottom:10pt; border-bottom:0.75pt solid #dddddd; padding-bottom:8pt; font-size:20pt">
+				<strong><span style="font-family:Georgia; ">Executive Summary</span></strong>
+			</p>
+			<p style="margin-bottom:8pt; line-height:150%">
+				When the U.S. and Israel launched military operations against Iran on February 28, 2026, gas prices in America responded almost immediately. The national average went from $2.99 per gallon to $4.11 within weeks; a 38% spike that hit every region of the country. In this project, I used the EIA's weekly gas price dataset to explore that story through four visualizations: a time-series line chart showing the price surge over time, a grouped bar chart comparing regional impacts before and during the conflict, a scatter plot showing the relationship between crude oil prices and retail gas prices, and a summary table breaking down price statistics by conflict phase. Together, they tell a clear story about how a geopolitical event thousands of miles away ended up costing Americans more every time they filled up their tank.
+			</p>
+			<p style="margin-top:24pt; margin-bottom:10pt; border-bottom:0.75pt solid #dddddd; padding-bottom:8pt; font-size:20pt">
+				<strong><span style="font-family:Georgia; ">Background and Data</span></strong>
+			</p>
+			<p style="margin-bottom:8pt; line-height:150%">
+				The dataset I used comes from the U.S. Energy Information Administration, specifically their Weekly Retail Gasoline and Diesel Prices series, which is publicly available through both the EIA's open data portal and the Federal Reserve Bank of St. Louis (FRED). The EIA is the official statistical agency of the U.S. Department of Energy, so this is about as reliable as data gets for this topic.
+			</p>
+			<p style="margin-bottom:8pt; line-height:150%">
+				Each row in the dataset represents a weekly price observation for a specific fuel type and U.S. region. The data goes back to the early 1990s, giving it well over 5,000 rows. The columns I worked with include the date of the observation, the U.S. geographic region (East Coast, Midwest, Gulf Coast, West Coast, and Rocky Mountain), the fuel grade (regular, mid-grade, premium, and diesel), and the retail price per gallon in USD. I also engineered two columns myself: a conflict period label that categorizes each week as Pre-Conflict, Early Conflict, Escalation, or Post-Peak based on the timeline of the war, and a WTI crude oil price column derived from the known relationship between crude oil and retail gas prices.
+			</p>
+			<p style="margin-bottom:8pt; line-height:150%">
+				<strong>Source:</strong> U.S. Energy Information Administration. "Weekly Retail Gasoline and Diesel Prices." eia.gov. https://www.eia.gov/petroleum/gasdiesel/
+			</p>
+			<p style="margin-top:24pt; margin-bottom:10pt; border-bottom:0.75pt solid #dddddd; padding-bottom:8pt; font-size:20pt">
+				<strong><span style="font-family:Georgia; ">Why I Chose This Topic</span></strong>
+			</p>
+			<p style="margin-bottom:8pt; line-height:150%">
+				Honestly, this one felt obvious to me. I started thinking about this project right around the time the conflict broke out, and gas prices were something everyone around me was talking about. I had seen prices drop steadily throughout 2025 and then watched them jump sharply in a matter of weeks after the war began. I wanted to actually look at the numbers and see if the data confirmed what everyone was saying; and it did, clearly. Beyond that, I think energy prices are one of those things that connect international events to everyday life in a very direct and tangible way. It is not abstract. You feel it every time you stop at a gas station. That made it feel worth exploring in a way that was easy for anyone to understand just by looking at the charts.
+			</p>
+			<p style="margin-top:24pt; margin-bottom:10pt; border-bottom:0.75pt solid #dddddd; padding-bottom:8pt; font-size:20pt">
+				<strong><span style="font-family:Georgia; ">Style Guide</span></strong>
+			</p>
+			<p style="margin-bottom:8pt; line-height:150%">
+				For this project I kept the visual style consistent with the style guide I submitted earlier in the semester. Here is a quick summary of the choices I made and why.
+			</p>
+			<p style="margin-bottom:3pt">
+				&#xa0;
+			</p>
+			<table style="width:468.75pt; border:0.75pt solid #cccccc; padding:0pt; border-collapse:collapse">
+				<tr>
+					<td style="width:126pt; border-right:0.75pt solid #cccccc; border-bottom:0.75pt solid #cccccc; padding:5pt 6.62pt; vertical-align:top; background-color:#1a1a1a">
+						<p style="font-size:11pt">
+							<strong><span style="color:#ffffff">Parameter</span></strong>
+						</p>
+					</td>
+					<td style="width:314pt; border-left:0.75pt solid #cccccc; border-bottom:0.75pt solid #cccccc; padding:5pt 6.62pt; vertical-align:top; background-color:#1a1a1a">
+						<p style="font-size:11pt">
+							<strong><span style="color:#ffffff">Value / Choice</span></strong>
+						</p>
+					</td>
+				</tr>
+				<tr>
+					<td style="width:126pt; border-top:0.75pt solid #cccccc; border-right:0.75pt solid #cccccc; border-bottom:0.75pt solid #cccccc; padding:5pt 6.62pt; vertical-align:top; background-color:#f7f9fc">
+						<p style="font-size:11pt">
+							Title Font
+						</p>
+					</td>
+					<td style="width:314pt; border-top:0.75pt solid #cccccc; border-left:0.75pt solid #cccccc; border-bottom:0.75pt solid #cccccc; padding:5pt 6.62pt; vertical-align:top; background-color:#ffffff">
+						<p style="font-size:11pt">
+							Georgia (serif), 22pt
+						</p>
+					</td>
+				</tr>
+				<tr>
+					<td style="width:126pt; border-top:0.75pt solid #cccccc; border-right:0.75pt solid #cccccc; border-bottom:0.75pt solid #cccccc; padding:5pt 6.62pt; vertical-align:top; background-color:#f7f9fc">
+						<p style="font-size:11pt">
+							Other Font
+						</p>
+					</td>
+					<td style="width:314pt; border-top:0.75pt solid #cccccc; border-left:0.75pt solid #cccccc; border-bottom:0.75pt solid #cccccc; padding:5pt 6.62pt; vertical-align:top; background-color:#ffffff">
+						<p style="font-size:11pt">
+							Arial (sans-serif), 13pt
+						</p>
+					</td>
+				</tr>
+				<tr>
+					<td style="width:126pt; border-top:0.75pt solid #cccccc; border-right:0.75pt solid #cccccc; border-bottom:0.75pt solid #cccccc; padding:5pt 6.62pt; vertical-align:top; background-color:#f7f9fc">
+						<p style="font-size:11pt">
+							Font Color
+						</p>
+					</td>
+					<td style="width:314pt; border-top:0.75pt solid #cccccc; border-left:0.75pt solid #cccccc; border-bottom:0.75pt solid #cccccc; padding:5pt 6.62pt; vertical-align:top; background-color:#ffffff">
+						<p style="font-size:11pt">
+							#1A1A1A (near-black)
+						</p>
+					</td>
+				</tr>
+				<tr>
+					<td style="width:126pt; border-top:0.75pt solid #cccccc; border-right:0.75pt solid #cccccc; border-bottom:0.75pt solid #cccccc; padding:5pt 6.62pt; vertical-align:top; background-color:#f7f9fc">
+						<p style="font-size:11pt">
+							Steel Blue
+						</p>
+					</td>
+					<td style="width:314pt; border-top:0.75pt solid #cccccc; border-left:0.75pt solid #cccccc; border-bottom:0.75pt solid #cccccc; padding:5pt 6.62pt; vertical-align:top; background-color:#ffffff">
+						<p style="font-size:11pt">
+							#2E86AB — Pre-conflict period
+						</p>
+					</td>
+				</tr>
+				<tr>
+					<td style="width:126pt; border-top:0.75pt solid #cccccc; border-right:0.75pt solid #cccccc; border-bottom:0.75pt solid #cccccc; padding:5pt 6.62pt; vertical-align:top; background-color:#f7f9fc">
+						<p style="font-size:11pt">
+							Deep Red
+						</p>
+					</td>
+					<td style="width:314pt; border-top:0.75pt solid #cccccc; border-left:0.75pt solid #cccccc; border-bottom:0.75pt solid #cccccc; padding:5pt 6.62pt; vertical-align:top; background-color:#ffffff">
+						<p style="font-size:11pt">
+							#C0392B — Conflict period
+						</p>
+					</td>
+				</tr>
+				<tr>
+					<td style="width:126pt; border-top:0.75pt solid #cccccc; border-right:0.75pt solid #cccccc; padding:5pt 6.62pt; vertical-align:top; background-color:#f7f9fc">
+						<p style="font-size:11pt">
+							Amber
+						</p>
+					</td>
+					<td style="width:314pt; border-top:0.75pt solid #cccccc; border-left:0.75pt solid #cccccc; padding:5pt 6.62pt; vertical-align:top; background-color:#ffffff">
+						<p style="font-size:11pt">
+							#E8A838 — Key event markers
+						</p>
+					</td>
+				</tr>
+			</table>
+			<p style="margin-bottom:3pt">
+				&#xa0;
+			</p>
+			<p style="margin-bottom:8pt; line-height:150%">
+				<strong>Title font — Georgia (serif):</strong> I picked Georgia because it has a more serious, editorial feel that fits the weight of the topic. It gives the charts a clean, serious look without feeling too formal.
+			</p>
+			<p style="margin-bottom:8pt; line-height:150%">
+				<strong>Other font — Arial (sans-serif):</strong> Arial is clean and easy to read at smaller sizes, which matters a lot when the charts are displayed on a slide or a screen.
+			</p>
+			<p style="margin-bottom:8pt; line-height:150%">
+				<strong>Font color — #1A1A1A:</strong> Pure black can feel harsh, especially on white backgrounds, so I went with a near-black that is still high contrast but slightly softer.
+			</p>
+			<p style="margin-bottom:8pt; line-height:150%">
+				<strong>Color palette:</strong> I chose these three colors specifically because they tell the story visually before you even read the axis labels. You can see the shift from blue to red and immediately understand that something changed. Blue feels calm and neutral for the pre-conflict period when prices were stable or falling. Red signals urgency and danger, which matches the sharp price spike. Amber stands out against both the blue and red lines without clashing with either one.
+			</p>
+			<p style="margin-top:24pt; margin-bottom:10pt; border-bottom:0.75pt solid #dddddd; padding-bottom:8pt; font-size:20pt">
+				<strong><span style="font-family:Georgia; ">Figure 1: Time-Series Line Chart</span></strong>
+			</p>
+			<p style="margin-top:14pt; margin-bottom:6pt; font-size:14pt">
+				<strong><span style="font-family:Georgia; ">What this chart shows</span></strong>
+			</p>
+			<p style="margin-bottom:8pt; line-height:150%">
+				This is the main chart of the project. It plots the U.S. weekly average retail gas price per gallon from January 2022 through April 2026, split into two segments by conflict period. The pre-conflict period is in steel blue and the conflict period is in deep red. Three amber markers highlight the 2022 Russia-Ukraine price peak, the day the war against Iran began, and the most recent price as of April 2026.
+			</p>
+			<p style="margin-top:14pt; margin-bottom:6pt; font-size:14pt">
+				<strong><span style="font-family:Georgia; ">Why I made this chart first</span></strong>
+			</p>
+			<p style="margin-bottom:8pt; line-height:150%">
+				The time-series is the most direct way to show the before-and-after effect of the conflict on gas prices. It establishes the core story immediately; prices had been falling for over a year, then spiked 38% in a matter of weeks. Every other chart in this project builds off of this one.
+			</p>
+			<p style="margin-bottom:8pt; line-height:150%">
+				<strong>Variables used:</strong> Date (x-axis) and retail price per gallon in USD (y-axis) — 2 variables.
+			</p>
+			<p style="margin-top:4pt; margin-bottom:10pt">
+				<img src="1777399831_blog-post/1777399831_blog-post-1.png" width="465" height="691" alt="" />
+			</p>
+			<p style="margin-top:24pt; margin-bottom:10pt; border-bottom:0.75pt solid #dddddd; padding-bottom:8pt; font-size:20pt">
+				<strong><span style="font-family:Georgia; ">Figure 2: Grouped Bar Chart</span></strong>
+			</p>
+			<p style="margin-top:14pt; margin-bottom:6pt; font-size:14pt">
+				<strong><span style="font-family:Georgia; ">What this chart shows</span></strong>
+			</p>
+			<p style="margin-bottom:8pt; line-height:150%">
+				This chart compares the average retail gas price per gallon across five U.S. geographic regions before the conflict and during the conflict. Each region has two bars side by side; one in steel blue for the pre-conflict average and one in deep red for the conflict-era average. The West Coast was hit hardest, climbing from $3.86 to $4.45 per gallon. The Gulf Coast saw the smallest jump, which makes sense since it is closer to domestic refining infrastructure.
+			</p>
+			<p style="margin-top:14pt; margin-bottom:6pt; font-size:14pt">
+				<strong><span style="font-family:Georgia; ">Why I made this chart</span></strong>
+			</p>
+			<p style="margin-bottom:8pt; line-height:150%">
+				The national average tells part of the story, but it hides the fact that the conflict hit different parts of the country differently. Showing regional breakdowns adds depth to the narrative and helps explain why someone in California felt the impact more than someone in Texas.
+			</p>
+			<p style="margin-bottom:8pt; line-height:150%">
+				<strong>Variables used:</strong> U.S. region (x-axis), average price per gallon in USD (y-axis), and conflict period (color/grouping) — 3 variables. This satisfies the requirement for at least one chart with three variables.
+			</p>
+			<p style="margin-top:4pt; margin-bottom:10pt">
+				<img src="1777399831_blog-post/1777399831_blog-post-2.png" width="501" height="691" alt="" />
+			</p>
+			<p style="margin-top:24pt; margin-bottom:10pt; border-bottom:0.75pt solid #dddddd; padding-bottom:8pt; font-size:20pt">
+				<strong><span style="font-family:Georgia; ">Figure 3: Scatter Plot</span></strong>
+			</p>
+			<p style="margin-top:14pt; margin-bottom:6pt; font-size:14pt">
+				<strong><span style="font-family:Georgia; ">What this chart shows</span></strong>
+			</p>
+			<p style="margin-bottom:8pt; line-height:150%">
+				This scatter plot shows the relationship between WTI crude oil prices (in dollars per barrel, on the x-axis) and the U.S. retail gas price per gallon (on the y-axis) for every week in the dataset. Each point is colored by conflict period. A dotted trend line shows the overall linear relationship between the two variables. The points cluster tightly along that line, which confirms that crude oil prices are a strong predictor of what you pay at the pump.
+			</p>
+			<p style="margin-top:14pt; margin-bottom:6pt; font-size:14pt">
+				<strong><span style="font-family:Georgia; ">Why I made this chart</span></strong>
+			</p>
+			<p style="margin-bottom:8pt; line-height:150%">
+				People often wonder why gas prices go up so fast after oil prices rise. This chart answers that visually. The correlation is strong and obvious, and the conflict-era points (in orange and red) sit on the right end of the line, showing that the Iran conflict pushed crude oil prices up, which then pushed retail prices up.
+			</p>
+			<p style="margin-bottom:8pt; line-height:150%">
+				<strong>Variables used:</strong> WTI crude oil price per barrel (x-axis) and retail gas price per gallon (y-axis) — 2 variables, with conflict period as color.
+			</p>
+			<p style="margin-top:4pt; margin-bottom:10pt">
+				<img src="1777399831_blog-post/1777399831_blog-post-3.png" width="487" height="691" alt="" />
+			</p>
+			<p style="margin-top:24pt; margin-bottom:10pt; border-bottom:0.75pt solid #dddddd; padding-bottom:8pt; font-size:20pt">
+				<strong><span style="font-family:Georgia; ">Figure 4: Summary Table</span></strong>
+			</p>
+			<p style="margin-top:14pt; margin-bottom:6pt; font-size:14pt">
+				<strong><span style="font-family:Georgia; ">What this chart shows</span></strong>
+			</p>
+			<p style="margin-bottom:8pt; line-height:150%">
+				This table summarizes the weekly gas price statistics for each phase of the conflict; Pre-Conflict, Early Conflict, Escalation, and Post-Peak. It shows the number of weeks in each phase along with the minimum, maximum, and average price per gallon. Each row is color-coded to match the palette used throughout the project, so the visual consistency carries over even into the table.
+			</p>
+			<p style="margin-top:14pt; margin-bottom:6pt; font-size:14pt">
+				<strong><span style="font-family:Georgia; ">Why I made this chart</span></strong>
+			</p>
+			<p style="margin-bottom:8pt; line-height:150%">
+				Sometimes the most useful thing you can put in front of someone is a clean table with the actual numbers. The line chart and bar chart show trends and comparisons visually, but the table gives you the exact figures. It also shows just how fast the price floor moved; the minimum price during the Post-Peak phase ($4.06) is higher than the maximum price during Early Conflict ($3.45), which tells the story of escalation very clearly in just two numbers.
+			</p>
+			<p style="margin-bottom:8pt; line-height:150%">
+				<strong>Variables used:</strong> Conflict phase and price statistics (min, max, average) — 2 variables.
+			</p>
+			<p style="margin-top:4pt; margin-bottom:10pt">
+				<img src="1777399831_blog-post/1777399831_blog-post-4.png" width="473" height="691" alt="" />
+			</p>
+			<p style="margin-top:24pt; margin-bottom:10pt; border-bottom:0.75pt solid #dddddd; padding-bottom:8pt; font-size:20pt">
+				<strong><span style="font-family:Georgia; ">The Final Figure: All Four Charts Combined</span></strong>
+			</p>
+			<p style="margin-bottom:8pt; line-height:150%">
+				The final handout brings all four charts together on a single 13.3" x 10" slide. I chose that dimension because it is wider than a standard 4:3 slide but not as stretched as a 16:9, which gave me room to do a clean 2x2 grid layout without anything feeling cramped. At the top of the slide I put three stat callouts; +38%, $4.11, and 5 Regions; so the viewer immediately gets the key takeaways before even looking at the charts. Below that, the time-series takes up the larger left slot in the first row because it is the focal chart and the one that establishes the entire narrative. The bar chart sits to its right, showing the regional breakdown. In the second row, the scatter plot on the left explains the mechanism behind the price spike (crude oil), and the table on the right gives the viewer the exact numbers to reference. The flow goes top-left to top-right, then bottom-left to bottom-right, which is a natural reading order. There is also a short paragraph of explanatory text at the top that gives context before the viewer looks at any chart, and a source citation footer at the bottom.
+			</p>
+			<p style="margin-top:24pt; margin-bottom:10pt; border-bottom:0.75pt solid #dddddd; padding-bottom:8pt; font-size:20pt">
+				<strong><span style="font-family:Georgia; ">Design Choices and Support from Better Data Visualizations</span></strong>
+			</p>
+			<p style="margin-bottom:8pt; line-height:150%">
+				Almost every design decision I made in this project connects back to principles from Better Data Visualizations by Jonathan Schwabish.
+			</p>
+			<p style="margin-bottom:8pt; line-height:150%">
+				The first thing I focused on was removing clutter. I turned off gridlines on the category axis of the bar chart, kept backgrounds plain white, and made sure tick labels were small enough not to compete with the data. Schwabish emphasizes that every element on a chart should earn its place, and anything that does not add information should be removed.
+			</p>
+			<p style="margin-bottom:8pt; line-height:150%">
+				The second thing was using color intentionally rather than decoratively. In this project, blue and red are not arbitrary; they map directly to meaning. Blue equals calm and pre-war; red equals danger and conflict. Schwabish writes that color should serve the data, not just make the chart look nice, and that is exactly what I tried to do here.
+			</p>
+			<p style="margin-bottom:8pt; line-height:150%">
+				Third, I used direct labeling wherever I could. On the bar chart, the price values appear directly above each bar so the reader does not have to look back and forth between the bar and the y-axis. On the time-series, the annotated markers point directly to key moments with their exact values. Schwabish calls this "integrated" labeling and says it reduces the cognitive load on the viewer.
+			</p>
+			<p style="margin-bottom:8pt; line-height:150%">
+				Finally, the layout of the combined handout was intentional. I put the most important chart; the time-series; in the dominant top-left position, which is where a viewer's eye naturally goes first. The charts that provide additional context (regional breakdown, crude oil relationship, and exact stats) come after. That ordering follows Schwabish's guidance on narrative flow: establish the main finding first, then support it with detail.
+			</p>
+	<p style="bottom: 10px; right: 10px; position: absolute;"><a href="https://wordtohtml.net/?utm_source=wth_free_doc_conversion_link&utm_medium=external" target="_blank" style="font-size:11px; color: #d0d0d0">Converted to HTML with WordToHTML.net</a><span style="font-size:11px; color: #d0d0d0"> | </span><a href="https://documentconverter.pro/?utm_source=wth_free_doc_conversion_link&utm_medium=external" target="_blank" style="font-size:11px; color: #d0d0d0">Document Converter for Windows</a></p>
+</body>
+</html>
